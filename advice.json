@@ -1,0 +1,19 @@
+{
+"help":{"en":"For medicine and dose, ask your agriculture officer or Kisan Call Centre 1800-180-1551.","hi":"दवा और मात्रा के लिए कृषि अधिकारी या किसान कॉल सेंटर 1800-180-1551 से पूछें।","or":"ଔଷଧ ଓ ମାତ୍ରା ପାଇଁ କୃଷି ଅଧିକାରୀ କିମ୍ବା କିସାନ କଲ ସେଣ୍ଟର 1800-180-1551 କୁ ପଚାରନ୍ତୁ।"},
+"early_blight":{
+"en":{"name":"Early blight","treat":"Remove affected leaves and keep leaves dry","cause":"A fungus causes it, often in warm, humid weather","prevent":"Rotate crops, space plants well and water at the base"},
+"hi":{"name":"अगेती झुलसा","treat":"रोगी पत्तियां हटाएं और पत्तियों को सूखा रखें","cause":"यह फफूंद से होता है, अक्सर गर्म और नम मौसम में","prevent":"फसल चक्र अपनाएं, पौधों में दूरी रखें और जड़ में पानी दें"},
+"or":{"name":"ଆଗୁଆ ଧସା ରୋଗ","treat":"ରୋଗୀ ପତ୍ର କାଢ଼ି ଦିଅନ୍ତୁ ଏବଂ ପତ୍ରକୁ ଶୁଖିଲା ରଖନ୍ତୁ","cause":"ଏହା କବକ ଯୋଗୁଁ ହୁଏ, ପ୍ରାୟତଃ ଗରମ ଓ ଓଦା ପାଗରେ","prevent":"ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ, ଗଛ ମଧ୍ୟରେ ଦୂରତା ରଖନ୍ତୁ ଓ ମୂଳରେ ପାଣି ଦିଅନ୍ତୁ"}},
+"late_blight":{
+"en":{"name":"Late blight","treat":"Act today: remove and destroy sick plants, it spreads fast","cause":"A water mould causes it in cool, wet weather","prevent":"Use healthy seed, improve drainage and avoid wetting leaves"},
+"hi":{"name":"पछेती झुलसा","treat":"आज ही कदम उठाएं: रोगी पौधे हटाकर नष्ट करें, यह तेजी से फैलता है","cause":"यह ठंडे और गीले मौसम में फफूंद जैसे जीव से होता है","prevent":"स्वस्थ बीज लें, जल निकासी सुधारें और पत्तियां गीली न करें"},
+"or":{"name":"ବିଳମ୍ବିତ ଧସା ରୋଗ","treat":"ଆଜି ହିଁ ରୋଗୀ ଗଛ କାଢ଼ି ନଷ୍ଟ କରନ୍ତୁ, ଏହା ଶୀଘ୍ର ବ୍ୟାପେ","cause":"ଥଣ୍ଡା ଓ ଓଦା ପାଗରେ କବକ ପରି ଜୀବ ଯୋଗୁଁ ହୁଏ","prevent":"ସୁସ୍ଥ ବିହନ ବ୍ୟବହାର କରନ୍ତୁ, ଜଳ ନିଷ୍କାସନ ଭଲ ରଖନ୍ତୁ ଓ ପତ୍ର ଓଦା କରନ୍ତୁ ନାହିଁ"}},
+"healthy":{
+"en":{"name":"The leaf looks healthy","treat":"No treatment needed","cause":"No disease was seen","prevent":"Check your plants every few days"},
+"hi":{"name":"पत्ती स्वस्थ दिखती है","treat":"इलाज की जरूरत नहीं","cause":"कोई रोग नहीं दिखा","prevent":"हर कुछ दिन में पौधे जांचें"},
+"or":{"name":"ପତ୍ର ସୁସ୍ଥ ଦେଖାଯାଉଛି","treat":"ଚିକିତ୍ସା ଦରକାର ନାହିଁ","cause":"କୌଣସି ରୋଗ ଦେଖାଗଲା ନାହିଁ","prevent":"କିଛି ଦିନ ଅନ୍ତରରେ ଗଛ ଯାଞ୍ଚ କରନ୍ତୁ"}},
+"unsure":{
+"en":{"name":"I am not sure","treat":"Take a clear, close photo of one leaf in daylight"},
+"hi":{"name":"पक्का नहीं कह सकते","treat":"दिन की रोशनी में एक पत्ती की साफ, पास से फोटो लें"},
+"or":{"name":"ନିଶ୍ଚିତ ଭାବେ କହିହେଉନାହିଁ","treat":"ଦିନ ଆଲୁଅରେ ଗୋଟିଏ ପତ୍ରର ସ୍ପଷ୍ଟ ଫଟୋ ନିଅନ୍ତୁ"}}
+}
