@@ -1,64 +1,144 @@
-import io, json, os, random
+import io
+import json
+import os
+
+import numpy as np
+import onnxruntime as ort
+
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
-from PIL import Image
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 app = FastAPI()
-DB = json.load(open("advice.json", encoding="utf-8"))
-model = None
-if os.path.exists("model.pt"):
-    import torch
-    from torchvision import models, transforms
-    ckpt = torch.load("model.pt", map_location="cpu")
-    model = models.mobilenet_v3_small(num_classes=len(ckpt["classes"]))
-    model.load_state_dict(ckpt["state"])
-    model.eval()
-    prep = transforms.Compose([transforms.Resize((224, 224)), transforms.ToTensor(),
-        transforms.Normalize([.485, .456, .406], [.229, .224, .225])])
+
+with open("advice.json", encoding="utf-8") as f:
+    DB = json.load(f)
+
+MODEL_PATH = "model.onnx"
+CLASSES = ["early_blight", "healthy", "late_blight"]
+session = None
+
+if os.path.exists(MODEL_PATH):
+    session = ort.InferenceSession(
+        MODEL_PATH,
+        providers=["CPUExecutionProvider"]
+    )
 
 WORDS = {
-    "prevent": ["prevent", "stop", "again", "बचाव", "रोक", "ରୋକ", "ପ୍ରତିରୋଧ"],
-    "cause": ["why", "cause", "what", "क्यों", "कारण", "क्या रोग", "କାହିଁକି", "କାରଣ", "କଣ ରୋଗ", "କ'ଣ ରୋଗ"],
+    "prevent": [
+        "prevent", "stop", "again", "बचाव", "रोक",
+        "ଅଟକାଇ", "ପ୍ରତିରୋଧ"
+    ],
+    "cause": [
+        "why", "cause", "what", "क्यों", "कारण",
+        "क्या रोग", "କାହିଁକି", "କାରଣ", "କଣ ରୋଗ"
+    ],
 }
 
-PROMPT = "You help a farmer. Look at the crop photo and answer the farmer's question directly in {L}, in at most 6 short plain sentences. Say what you see and how sure you are. If the photo is unclear or not a crop, say so and ask for a better one. If no question was asked, say what the problem is and what to do. Do not give pesticide doses."
 
-def ask_ai(img, lang, question):
-    import anthropic, base64
-    img.thumbnail((1024, 1024))
-    buf = io.BytesIO()
-    img.save(buf, "JPEG")
-    r = anthropic.Anthropic().messages.create(model="claude-sonnet-5-6", max_tokens=2000,
-        system=PROMPT.format(L={"en": "English", "hi": "Hindi", "or": "Odia"}[lang]),
-        messages=[{"role": "user", "content": [
-            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}},
-            {"type": "text", "text": question or "What is wrong with my crop?"}]}])
-    return "".join(b.text for b in r.content if b.type == "text")
+def preprocess(img):
+    width, height = img.size
+
+    if width < height:
+        new_width = 256
+        new_height = int(256 * height / width)
+    else:
+        new_height = 256
+        new_width = int(256 * width / height)
+
+    img = img.resize(
+        (new_width, new_height),
+        Image.Resampling.BILINEAR
+    )
+
+    left = round((new_width - 224) / 2)
+    top = round((new_height - 224) / 2)
+
+    img = img.crop((left, top, left + 224, top + 224))
+
+    image = np.asarray(img, dtype=np.float32) / 255.0
+
+    mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+    std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+
+    image = (image - mean) / std
+    image = np.transpose(image, (2, 0, 1))
+
+    return np.expand_dims(image, axis=0).astype(np.float32)
+
 
 @app.post("/api/diagnose")
-async def diagnose(photo: UploadFile = File(...), lang: str = Form("en"), question: str = Form("")):
+async def diagnose(
+    photo: UploadFile = File(...),
+    lang: str = Form("en"),
+    question: str = Form("")
+):
     if lang not in ("en", "hi", "or"):
         lang = "en"
+
     try:
-        img = Image.open(io.BytesIO(await photo.read())).convert("RGB")
-    except Exception:
+        contents = await photo.read()
+
+        if len(contents) > 10 * 1024 * 1024:
+            raise HTTPException(400, "Image must be smaller than 10 MB")
+
+        img = Image.open(io.BytesIO(contents)).convert("RGB")
+
+    except HTTPException:
+        raise
+    except (UnidentifiedImageError, OSError):
         raise HTTPException(400, "Not a readable image")
-    if os.getenv("ANTHROPIC_API_KEY"):
-        try:
-            return {"answer": ask_ai(img.copy(), lang, question) + " " + DB["help"][lang], "demo": False}
-        except Exception as e:
-            print("AI call failed:", e)
-    if model:
-        with torch.no_grad():
-            p = model(prep(img)[None]).softmax(1)[0]
-        conf, i = p.max(0)
-        label = ckpt["classes"][i] if conf >= 0.7 else "unsure"
-    else:  # demo mode: random, NOT a diagnosis
-        label = random.choice(["early_blight", "late_blight", "healthy"])
+
+    if session is None:
+        raise HTTPException(
+            503,
+            "Disease detection model is not available."
+        )
+
+    input_data = preprocess(img)
+
+    outputs = session.run(None, {"input": input_data})[0]
+
+    scores = outputs[0]
+    scores = np.exp(scores - np.max(scores))
+    probabilities = scores / np.sum(scores)
+
+    index = int(np.argmax(probabilities))
+    confidence = float(probabilities[index])
+
+    label = CLASSES[index]
+
+    if confidence < 0.70:
+        label = "unsure"
+
     q = question.lower()
-    topic = next((t for t, ws in WORDS.items() if any(w in q for w in ws)), "treat")
-    d = DB[label][lang]
-    parts = [d["name"], d[topic]] if label != "unsure" else [d["name"], d["treat"]]
-    return {"answer": ". ".join(parts) + " " + DB["help"][lang], "demo": model is None}
+
+    topic = next(
+        (
+            t for t, words in WORDS.items()
+            if any(word in q for word in words)
+        ),
+        "treat"
+    )
+
+    if label == "unsure":
+        parts = [
+            DB["unsure"][lang]["name"],
+            DB["unsure"][lang]["treat"]
+        ]
+    else:
+        disease = DB[label][lang]
+        parts = [disease["name"], disease[topic]]
+
+    answer = ". ".join(parts)
+    answer += " " + DB["help"][lang]
+
+    return {
+        "answer": answer,
+        "disease": label,
+        "confidence": round(confidence * 100, 2),
+        "demo": False
+    }
+
 
 app.mount("/", StaticFiles(directory="static", html=True))

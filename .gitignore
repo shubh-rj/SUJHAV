@@ -12,3 +12,5 @@ env/
 .mypy_cache/
 build/
 dist/
+data/
+*.pt
