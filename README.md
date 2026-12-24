@@ -6,7 +6,6 @@ SUJHAV is an AI-powered agricultural assistance platform designed to help farmer
 The platform combines Machine Learning and Generative AI to make crop disease identification and farming assistance more accessible, helping farmers make better-informed decisions and reduce potential crop losses.
 
 **Live Application:** https://sujhav-y152.onrender.com
-
 ---
 
 ## 🎯 Problem Statement
