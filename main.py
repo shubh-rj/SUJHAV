@@ -1,3 +1,5 @@
+import asyncio
+from dotenv import load_dotenv
 import io
 import json
 import os
@@ -10,6 +12,17 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 app = FastAPI()
+load_dotenv()
+
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+from google import genai
+
+gemini = (
+    genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    if os.getenv("GEMINI_API_KEY")
+    else None
+)
 
 with open("advice.json", encoding="utf-8") as f:
     DB = json.load(f)
@@ -26,12 +39,14 @@ if os.path.exists(MODEL_PATH):
 
 WORDS = {
     "prevent": [
-        "prevent", "stop", "again", "बचाव", "रोक",
-        "ଅଟକାଇ", "ପ୍ରତିରୋଧ"
+        "prevent", "prevention", "avoid", "protect",
+        "बचाव", "रोकथाम", "बचाएं",
+        "ପ୍ରତିରୋଧ", "ରୋକିବା", "ବଞ୍ଚାଇବା"
     ],
     "cause": [
-        "why", "cause", "what", "क्यों", "कारण",
-        "क्या रोग", "କାହିଁକି", "କାରଣ", "କଣ ରୋଗ"
+        "why", "cause", "reason",
+        "क्यों", "कारण",
+        "କାହିଁକି", "କାରଣ"
     ],
 }
 
@@ -66,6 +81,73 @@ def preprocess(img):
 
     return np.expand_dims(image, axis=0).astype(np.float32)
 
+def analyze_with_gemini(img, question, lang):
+    if gemini is None:
+        raise HTTPException(503, "Gemini API is not configured.")
+
+    language = {
+        "en": "English",
+        "hi": "Hindi",
+        "or": "Odia"
+    }[lang]
+
+    prompt = f"""
+    You are an agricultural assistant helping farmers.
+
+    Analyze the uploaded agricultural image.
+
+    Farmer's question: {question}
+
+    Respond in {language}.
+
+    Rules:
+    - Identify the plant as accurately as possible.
+    - Use potato only if the image clearly shows a potato plant.
+    - Use other for other plants, crops, animals, objects or scenes.
+    - Use uncertain if the subject cannot be identified.
+    - For potato images, describe only visible symptoms and possible
+      disease indicators. Do not provide treatment or prevention advice.
+      The potato disease model and agricultural database handle those.
+    - For other plants, identify the plant, explain visible symptoms,
+      mention possible diseases and provide practical treatment suggestions.
+    - Never claim a disease is confirmed from an image alone.
+    - Never invent pesticide names, chemical doses or application schedules.
+    - If a chemical treatment is appropriate, explain that the farmer
+      should use a locally registered product according to its label.
+    - Keep the answer clear, practical and easy for farmers to understand.
+    - Do not add unnecessary general prevention advice unless requested.
+    """
+
+    response = gemini.models.generate_content(
+        model=GEMINI_MODEL,
+        contents=[img, prompt],
+        config={
+            "response_mime_type": "application/json",
+            "response_schema": {
+                "type": "OBJECT",
+                "properties": {
+                    "plant": {
+                        "type": "STRING",
+                        "enum": ["potato", "other", "uncertain"]
+                    },
+                    "answer": {
+                        "type": "STRING"
+                    }
+                },
+                "required": ["plant", "answer"]
+            }
+        }
+    )
+
+    try:
+        return json.loads(response.text)
+
+    except (json.JSONDecodeError, TypeError, AttributeError):
+        print("Gemini response:", repr(response.text))
+        raise HTTPException(
+            502,
+            "Could not understand Gemini's response."
+        )
 
 @app.post("/api/diagnose")
 async def diagnose(
@@ -89,10 +171,39 @@ async def diagnose(
     except (UnidentifiedImageError, OSError):
         raise HTTPException(400, "Not a readable image")
 
+    try:
+        analysis = await asyncio.to_thread(
+            analyze_with_gemini, img, question, lang
+        )
+
+    except HTTPException as e:
+        print("Analysis HTTP error:", e.status_code, e.detail)
+        raise
+
+    except Exception as e:
+        print("Analysis error:", repr(e))
+        raise HTTPException(502, "Image analysis failed. Please try again.")
+
+    plant = analysis.get("plant", "uncertain")
+    gemini_answer = analysis.get("answer", "")
+
+    if plant not in ("potato", "other", "uncertain"):
+        plant = "uncertain"
+
+    # For plants other than potato, use Gemini's analysis.
+    if plant != "potato":
+        return {
+            "answer": gemini_answer,
+            "disease": plant,
+            "confidence": 0,
+            "demo": False
+        }
+
+    # Potato disease detection using ONNX.
     if session is None:
         raise HTTPException(
             503,
-            "Disease detection model is not available."
+            "Potato disease detection model is unavailable."
         )
 
     input_data = preprocess(img)
@@ -111,6 +222,7 @@ async def diagnose(
     if confidence < 0.70:
         label = "unsure"
 
+    # Identify what the farmer wants to know.
     q = question.lower()
 
     topic = next(
@@ -121,17 +233,23 @@ async def diagnose(
         "treat"
     )
 
+    # Get verified guidance from the local advice database.
     if label == "unsure":
-        parts = [
-            DB["unsure"][lang]["name"],
-            DB["unsure"][lang]["treat"]
-        ]
+        disease_info = DB["unsure"][lang]
     else:
-        disease = DB[label][lang]
-        parts = [disease["name"], disease[topic]]
+        disease_info = DB[label][lang]
+
+    parts = []
+
+    # Include Gemini's observations and explanation.
+    if gemini_answer:
+        parts.append(gemini_answer)
+
+    # Include ONNX disease prediction and database guidance.
+    parts.append(disease_info["name"])
+    parts.append(disease_info.get(topic, disease_info["treat"]))
 
     answer = ". ".join(parts)
-    answer += " " + DB["help"][lang]
 
     return {
         "answer": answer,
@@ -139,6 +257,5 @@ async def diagnose(
         "confidence": round(confidence * 100, 2),
         "demo": False
     }
-
 
 app.mount("/", StaticFiles(directory="static", html=True))

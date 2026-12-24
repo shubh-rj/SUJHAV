@@ -1,19 +1,81 @@
 {
-"help":{"en":"For medicine and dose, ask your agriculture officer or Kisan Call Centre 1800-180-1551.","hi":"दवा और मात्रा के लिए कृषि अधिकारी या किसान कॉल सेंटर 1800-180-1551 से पूछें।","or":"ଔଷଧ ଓ ମାତ୍ରା ପାଇଁ କୃଷି ଅଧିକାରୀ କିମ୍ବା କିସାନ କଲ ସେଣ୍ଟର 1800-180-1551 କୁ ପଚାରନ୍ତୁ।"},
-"early_blight":{
-"en":{"name":"Early blight","treat":"Remove affected leaves and keep leaves dry","cause":"A fungus causes it, often in warm, humid weather","prevent":"Rotate crops, space plants well and water at the base"},
-"hi":{"name":"अगेती झुलसा","treat":"रोगी पत्तियां हटाएं और पत्तियों को सूखा रखें","cause":"यह फफूंद से होता है, अक्सर गर्म और नम मौसम में","prevent":"फसल चक्र अपनाएं, पौधों में दूरी रखें और जड़ में पानी दें"},
-"or":{"name":"ଆଗୁଆ ଧସା ରୋଗ","treat":"ରୋଗୀ ପତ୍ର କାଢ଼ି ଦିଅନ୍ତୁ ଏବଂ ପତ୍ରକୁ ଶୁଖିଲା ରଖନ୍ତୁ","cause":"ଏହା କବକ ଯୋଗୁଁ ହୁଏ, ପ୍ରାୟତଃ ଗରମ ଓ ଓଦା ପାଗରେ","prevent":"ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ, ଗଛ ମଧ୍ୟରେ ଦୂରତା ରଖନ୍ତୁ ଓ ମୂଳରେ ପାଣି ଦିଅନ୍ତୁ"}},
-"late_blight":{
-"en":{"name":"Late blight","treat":"Act today: remove and destroy sick plants, it spreads fast","cause":"A water mould causes it in cool, wet weather","prevent":"Use healthy seed, improve drainage and avoid wetting leaves"},
-"hi":{"name":"पछेती झुलसा","treat":"आज ही कदम उठाएं: रोगी पौधे हटाकर नष्ट करें, यह तेजी से फैलता है","cause":"यह ठंडे और गीले मौसम में फफूंद जैसे जीव से होता है","prevent":"स्वस्थ बीज लें, जल निकासी सुधारें और पत्तियां गीली न करें"},
-"or":{"name":"ବିଳମ୍ବିତ ଧସା ରୋଗ","treat":"ଆଜି ହିଁ ରୋଗୀ ଗଛ କାଢ଼ି ନଷ୍ଟ କରନ୍ତୁ, ଏହା ଶୀଘ୍ର ବ୍ୟାପେ","cause":"ଥଣ୍ଡା ଓ ଓଦା ପାଗରେ କବକ ପରି ଜୀବ ଯୋଗୁଁ ହୁଏ","prevent":"ସୁସ୍ଥ ବିହନ ବ୍ୟବହାର କରନ୍ତୁ, ଜଳ ନିଷ୍କାସନ ଭଲ ରଖନ୍ତୁ ଓ ପତ୍ର ଓଦା କରନ୍ତୁ ନାହିଁ"}},
-"healthy":{
-"en":{"name":"The leaf looks healthy","treat":"No treatment needed","cause":"No disease was seen","prevent":"Check your plants every few days"},
-"hi":{"name":"पत्ती स्वस्थ दिखती है","treat":"इलाज की जरूरत नहीं","cause":"कोई रोग नहीं दिखा","prevent":"हर कुछ दिन में पौधे जांचें"},
-"or":{"name":"ପତ୍ର ସୁସ୍ଥ ଦେଖାଯାଉଛି","treat":"ଚିକିତ୍ସା ଦରକାର ନାହିଁ","cause":"କୌଣସି ରୋଗ ଦେଖାଗଲା ନାହିଁ","prevent":"କିଛି ଦିନ ଅନ୍ତରରେ ଗଛ ଯାଞ୍ଚ କରନ୍ତୁ"}},
-"unsure":{
-"en":{"name":"I am not sure","treat":"Take a clear, close photo of one leaf in daylight"},
-"hi":{"name":"पक्का नहीं कह सकते","treat":"दिन की रोशनी में एक पत्ती की साफ, पास से फोटो लें"},
-"or":{"name":"ନିଶ୍ଚିତ ଭାବେ କହିହେଉନାହିଁ","treat":"ଦିନ ଆଲୁଅରେ ଗୋଟିଏ ପତ୍ରର ସ୍ପଷ୍ଟ ଫଟୋ ନିଅନ୍ତୁ"}}
+  "help": {
+    "en": "",
+    "hi": "",
+    "or": ""
+  },
+  "early_blight": {
+    "en": {
+      "name": "Early blight",
+      "treat": "Remove infected leaves and destroy them away from the field. Keep foliage dry and avoid overhead irrigation. If the disease continues spreading, use a fungicide registered for potato early blight and follow its label instructions.",
+      "cause": "Early blight is caused by a fungus, commonly developing in warm and humid conditions.",
+      "prevent": "Rotate crops, use healthy seed tubers, maintain proper spacing and water at the base of plants. Remove crop debris after harvest."
+    },
+    "hi": {
+      "name": "अगेती झुलसा",
+      "treat": "रोगग्रस्त पत्तियों को हटाकर खेत से दूर नष्ट करें। पत्तियों को गीला होने से बचाएं और ऊपर से पानी न डालें। यदि रोग फैलता रहे, तो आलू की अगेती झुलसा के लिए पंजीकृत फफूंदनाशक का उपयोग उसके लेबल के निर्देशों के अनुसार करें।",
+      "cause": "अगेती झुलसा एक फफूंद से होता है और गर्म तथा नम मौसम में अधिक फैल सकता है।",
+      "prevent": "फसल चक्र अपनाएं, स्वस्थ बीज कंदों का उपयोग करें, पौधों के बीच उचित दूरी रखें और जड़ों में पानी दें। कटाई के बाद संक्रमित अवशेष हटाएं।"
+    },
+    "or": {
+      "name": "ଆଗୁଆ ଧସା ରୋଗ",
+      "treat": "ଆକ୍ରାନ୍ତ ପତ୍ର କାଢ଼ି କ୍ଷେତଠାରୁ ଦୂରରେ ନଷ୍ଟ କରନ୍ତୁ। ପତ୍ରକୁ ଓଦା ହେବାରୁ ରକ୍ଷା କରନ୍ତୁ ଏବଂ ଉପରୁ ପାଣି ଦିଅନ୍ତୁ ନାହିଁ। ରୋଗ ବଢ଼ିଲେ ଆଳୁର ଏହି ରୋଗ ପାଇଁ ପଞ୍ଜୀକୃତ ଫଙ୍ଗିସାଇଡ୍ ଲେବଲ୍ ନିର୍ଦ୍ଦେଶ ଅନୁସାରେ ବ୍ୟବହାର କରନ୍ତୁ।",
+      "cause": "ଆଗୁଆ ଧସା ରୋଗ ଏକ କବକ ଯୋଗୁଁ ହୁଏ ଏବଂ ଗରମ ଓ ଆର୍ଦ୍ର ପାଗରେ ଅଧିକ ବ୍ୟାପିପାରେ।",
+      "prevent": "ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ, ସୁସ୍ଥ ବିହନ କନ୍ଦ ବ୍ୟବହାର କରନ୍ତୁ, ଗଛ ମଧ୍ୟରେ ଉପଯୁକ୍ତ ଦୂରତା ରଖନ୍ତୁ ଏବଂ ମୂଳରେ ପାଣି ଦିଅନ୍ତୁ। ଅମଳ ପରେ ଫସଲର ଅବଶିଷ୍ଟ ଅଂଶ ହଟାନ୍ତୁ।"
+    }
+  },
+  "late_blight": {
+    "en": {
+      "name": "Late blight",
+      "treat": "Act quickly because late blight spreads rapidly in favourable weather. Remove and safely destroy severely infected plant parts. For chemical control, ICAR has published a recommendation of a registered cymoxanil + mancozeb formulation at 0.3% (3 g per litre of water). A follow-up contact fungicide spray may be needed after 8–10 days, depending on disease pressure. Use only a formulation registered for potato late blight and follow its current label for dose, protective equipment and pre-harvest waiting period.",
+      "cause": "Late blight is caused by Phytophthora infestans, a fungus-like organism that spreads rapidly in cool, humid and wet conditions.",
+      "prevent": "Use healthy seed tubers, ensure proper field drainage, maintain adequate plant spacing and avoid prolonged leaf wetness. Inspect plants regularly, especially during cloudy and rainy weather."
+    },
+    "hi": {
+      "name": "पछेती झुलसा",
+      "treat": "जल्दी कदम उठाएं क्योंकि अनुकूल मौसम में पछेती झुलसा तेजी से फैलता है। अधिक संक्रमित पौधों के हिस्सों को हटाकर सुरक्षित तरीके से नष्ट करें। रासायनिक नियंत्रण के लिए ICAR ने पंजीकृत साइमोक्सानिल + मैनकोजेब फॉर्मूलेशन 0.3% (प्रति लीटर पानी में 3 ग्राम) की सिफारिश प्रकाशित की है। रोग के फैलाव के अनुसार 8–10 दिन बाद संपर्क फफूंदनाशक का दोबारा छिड़काव आवश्यक हो सकता है। केवल आलू की पछेती झुलसा के लिए पंजीकृत दवा का उपयोग करें और उसकी वर्तमान लेबल मात्रा, सुरक्षा उपकरण तथा कटाई से पहले प्रतीक्षा अवधि का पालन करें।",
+      "cause": "पछेती झुलसा Phytophthora infestans नामक फफूंद जैसे जीव से होता है। यह ठंडे, नम और गीले मौसम में तेजी से फैलता है।",
+      "prevent": "स्वस्थ बीज कंदों का उपयोग करें, खेत में जल निकासी अच्छी रखें, पौधों के बीच उचित दूरी रखें और पत्तियों को लंबे समय तक गीला न रहने दें। बादल और बारिश के मौसम में पौधों की नियमित जांच करें।"
+    },
+    "or": {
+      "name": "ବିଳମ୍ବିତ ଧସା ରୋଗ",
+      "treat": "ଶୀଘ୍ର ପଦକ୍ଷେପ ନିଅନ୍ତୁ, କାରଣ ଉପଯୁକ୍ତ ପାଗରେ ଏହି ରୋଗ ଶୀଘ୍ର ବ୍ୟାପେ। ଅଧିକ ଆକ୍ରାନ୍ତ ଗଛର ଅଂଶ କାଢ଼ି ସୁରକ୍ଷିତ ଭାବେ ନଷ୍ଟ କରନ୍ତୁ। ରାସାୟନିକ ନିୟନ୍ତ୍ରଣ ପାଇଁ ICAR ପଞ୍ଜୀକୃତ ସାଇମୋକ୍ସାନିଲ୍ + ମାନକୋଜେବ୍ ଫର୍ମୁଲେସନ୍ 0.3% (ପ୍ରତି ଲିଟର ପାଣିରେ 3 ଗ୍ରାମ) ସୁପାରିଶ ପ୍ରକାଶ କରିଛି। ରୋଗର ପ୍ରକୋପ ଅନୁସାରେ 8–10 ଦିନ ପରେ ପୁଣି କଣ୍ଟାକ୍ଟ ଫଙ୍ଗିସାଇଡ୍ ସ୍ପ୍ରେ ଆବଶ୍ୟକ ହୋଇପାରେ। କେବଳ ଆଳୁର ଏହି ରୋଗ ପାଇଁ ପଞ୍ଜୀକୃତ ଔଷଧ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ଲେବଲ୍‌ରେ ଥିବା ମାତ୍ରା, ସୁରକ୍ଷା ଉପକରଣ ଓ ଅମଳ ପୂର୍ବରୁ ଅପେକ୍ଷା ସମୟ ପାଳନ କରନ୍ତୁ।",
+      "cause": "ବିଳମ୍ବିତ ଧସା ରୋଗ Phytophthora infestans ନାମକ କବକ ପରି ଜୀବ ଯୋଗୁଁ ହୁଏ। ଥଣ୍ଡା, ଆର୍ଦ୍ର ଓ ଓଦା ପାଗରେ ଏହା ଶୀଘ୍ର ବ୍ୟାପେ।",
+      "prevent": "ସୁସ୍ଥ ବିହନ କନ୍ଦ ବ୍ୟବହାର କରନ୍ତୁ, କ୍ଷେତରେ ଭଲ ଜଳ ନିଷ୍କାସନ ବ୍ୟବସ୍ଥା ରଖନ୍ତୁ, ଗଛ ମଧ୍ୟରେ ଉପଯୁକ୍ତ ଦୂରତା ରଖନ୍ତୁ ଏବଂ ପତ୍ରକୁ ଦୀର୍ଘ ସମୟ ଓଦା ରଖନ୍ତୁ ନାହିଁ। ମେଘୁଆ ଓ ବର୍ଷା ପାଗରେ ନିୟମିତ ଗଛ ଯାଞ୍ଚ କରନ୍ତୁ।"
+    }
+  },
+  "healthy": {
+    "en": {
+      "name": "The leaf looks healthy",
+      "treat": "No treatment is needed based on this image. Continue monitoring the plant for new symptoms.",
+      "cause": "No visible disease symptoms were detected in this image.",
+      "prevent": "Inspect your plants every few days and maintain proper watering and field hygiene."
+    },
+    "hi": {
+      "name": "पत्ती स्वस्थ दिखती है",
+      "treat": "इस तस्वीर के आधार पर इलाज की जरूरत नहीं दिखती। नए लक्षणों के लिए पौधे की निगरानी करते रहें।",
+      "cause": "इस तस्वीर में रोग के स्पष्ट लक्षण नहीं दिखाई दिए।",
+      "prevent": "हर कुछ दिन में पौधों की जांच करें और उचित सिंचाई तथा खेत की सफाई बनाए रखें।"
+    },
+    "or": {
+      "name": "ପତ୍ର ସୁସ୍ଥ ଦେଖାଯାଉଛି",
+      "treat": "ଏହି ଫଟୋ ଆଧାରରେ ଚିକିତ୍ସା ଆବଶ୍ୟକ ଦେଖାଯାଉନାହିଁ। ନୂଆ ଲକ୍ଷଣ ପାଇଁ ଗଛକୁ ନିୟମିତ ଯାଞ୍ଚ କରନ୍ତୁ।",
+      "cause": "ଏହି ଫଟୋରେ ରୋଗର ସ୍ପଷ୍ଟ ଲକ୍ଷଣ ଦେଖାଯାଇନାହିଁ।",
+      "prevent": "କିଛି ଦିନ ଅନ୍ତରରେ ଗଛ ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ଉପଯୁକ୍ତ ଜଳସେଚନ ଓ କ୍ଷେତର ସଫାସୁତରା ରଖନ୍ତୁ।"
+    }
+  },
+  "unsure": {
+    "en": {
+      "name": "I am not sure",
+      "treat": "The image is not clear enough for a reliable diagnosis. Take a close, clear photo of one affected leaf in daylight, including both sides if possible."
+    },
+    "hi": {
+      "name": "पक्का नहीं कह सकते",
+      "treat": "तस्वीर से सही पहचान करना संभव नहीं है। दिन की रोशनी में प्रभावित पत्ती की साफ और पास से तस्वीर लें। संभव हो तो पत्ती के दोनों तरफ की तस्वीर लें।"
+    },
+    "or": {
+      "name": "ନିଶ୍ଚିତ ଭାବେ କହିହେଉନାହିଁ",
+      "treat": "ଏହି ଫଟୋରୁ ନିଶ୍ଚିତ ରୋଗ ଚିହ୍ନଟ କରିବା ସମ୍ଭବ ନୁହେଁ। ଦିନ ଆଲୁଅରେ ଆକ୍ରାନ୍ତ ପତ୍ରର ଏକ ସ୍ପଷ୍ଟ ଓ ନିକଟ ଫଟୋ ନିଅନ୍ତୁ। ସମ୍ଭବ ହେଲେ ପତ୍ରର ଉଭୟ ପାର୍ଶ୍ୱର ଫଟୋ ନିଅନ୍ତୁ।"
+    }
+  }
 }

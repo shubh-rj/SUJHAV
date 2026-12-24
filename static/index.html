@@ -1,65 +1,444 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#c8ecc0"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-180.png">
-<title>SUJHAV</title><link rel="manifest" href="manifest.json">
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8ecc0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>SUJHAV</title>
+<link rel="manifest" href="manifest.json">
+
 <style>
-body{margin:0;font:18px/1.5 system-ui,sans-serif;background:#f3f7ee;color:#14321f}
-main{max-width:440px;margin:auto;padding:24px}
-#s1{text-align:center;padding-top:8vh}h1{font-size:3.6rem;letter-spacing:.04em;margin:0 0 12px;border-bottom:6px solid #e0a100;padding-bottom:8px}
-button,input,textarea,.pick{box-sizing:border-box;width:100%;font:inherit;padding:14px;margin:8px 0;border-radius:10px;border:2px solid #1f6b3a;background:#fff;color:inherit}
-.go{background:#1f6b3a;color:#fff}.on{background:#e0a100}.pick{display:block;text-align:center}
-img{max-width:100%;border-radius:10px}[hidden]{display:none}
-:root{color-scheme:light}body{background:#fff}button,.pick,button.go{background:#c8ecc0;color:#14321f;border-color:#8fcf85}button.on{background:#8fd682;border-color:#1f6b3a;font-weight:700}textarea{background:#fff}h1{border-color:#8fd682}
-main{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}button,.pick{-webkit-appearance:none;touch-action:manipulation;min-height:52px}
+    body {
+        margin: 0;
+        font: 18px/1.5 system-ui, sans-serif;
+        background: #f3f7ee;
+        color: #14321f
+    }
+
+    main {
+        max-width: 440px;
+        margin: auto;
+        padding: 24px
+    }
+
+    #s1 {
+        text-align: center;
+        padding-top: 8vh;
+        min-height: calc(100svh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column
+    }
+
+    h1 {
+        font-size: 3.6rem;
+        letter-spacing: .04em;
+        margin: 0 0 12px;
+        border-bottom: 6px solid #e0a100;
+        padding-bottom: 8px
+    }
+
+    button,
+    input,
+    textarea,
+    .pick {
+        box-sizing: border-box;
+        width: 100%;
+        font: inherit;
+        padding: 14px;
+        margin: 8px 0;
+        border-radius: 10px;
+        border: 2px solid #1f6b3a;
+        background: #fff;
+        color: inherit
+    }
+
+    .go {
+        background: #1f6b3a;
+        color: #fff
+    }
+
+    .on {
+        background: #e0a100
+    }
+
+    .pick {
+        display: block;
+        text-align: center
+    }
+
+    img {
+        max-width: 100%;
+        border-radius: 10px
+    }
+
+    [hidden] {
+        display: none
+    }
+
+    :root {
+        color-scheme: light
+    }
+
+    body {
+        background: #fff
+    }
+
+    button,
+    .pick,
+    button.go {
+        background: #c8ecc0;
+        color: #14321f;
+        border-color: #8fcf85
+    }
+
+    button.on {
+        background: #8fd682;
+        border-color: #1f6b3a;
+        font-weight: 700
+    }
+
+    textarea {
+        background: #fff
+    }
+
+    h1 {
+        border-color: #8fd682
+    }
+
+    main {
+        padding-top: calc(24px + env(safe-area-inset-top));
+        padding-bottom: calc(24px + env(safe-area-inset-bottom))
+    }
+
+    button,
+    .pick {
+        -webkit-appearance: none;
+        touch-action: manipulation;
+        min-height: 52px
+    }
+
+    #next {
+        margin-top: auto;
+        margin-bottom: 100px
+    }
+
+    #s1[hidden],
+    #s2[hidden],
+    #s3[hidden] {
+        display: none !important;
+    }
 </style>
+
 <main>
-<section id="s1"><h1 data-t="title"></h1>
-<p data-t="tag"></p>
-<label><span data-t="name"></span><input id="name" autocomplete="given-name"></label>
-<button data-l="hi">हिन्दी</button><button data-l="en">English</button><button data-l="or">ଓଡ଼ିଆ</button>
-<button class="go" id="next" data-t="next"></button></section>
-<section id="s2" hidden><h2 id="greet"></h2><p data-t="step"></p>
-<label class="pick"><span data-t="photo"></span><input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
-<img id="preview" alt="">
-<button id="mic" data-t="speak"></button>
-<textarea id="q" rows="3"></textarea>
-<button class="go" id="send" data-t="ask"></button>
-<button data-t="back" data-back="1"></button></section>
-<section id="s3" hidden><h2 id="status" role="status"></h2><p id="answer"></p>
-<button id="play" data-t="listen"></button><button id="stop" data-t="stop"></button><button id="again" data-t="again"></button>
-<button data-t="back" data-back="2"></button></section>
+    <section id="s1">
+        <h1 data-t="title"></h1>
+        <p data-t="tag"></p>
+
+        <label>
+            <span data-t="name"></span>
+            <input id="name" autocomplete="given-name">
+        </label>
+
+        <button data-l="hi">हिन्दी</button>
+        <button data-l="en">English</button>
+        <button data-l="or">ଓଡ଼ିଆ</button>
+
+        <button class="go" id="next" data-t="next"></button>
+    </section>
+
+    <section id="s2" hidden>
+        <h2 id="greet"></h2>
+        <p data-t="step"></p>
+
+        <label class="pick">
+            <span data-t="photo"></span>
+            <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+        </label>
+
+        <img id="preview" alt="">
+
+        <button id="mic" data-t="speak"></button>
+        <textarea id="q" rows="3"></textarea>
+
+        <button class="go" id="send" data-t="ask"></button>
+        <button data-t="back" data-back="1"></button>
+    </section>
+
+    <section id="s3" hidden>
+        <h2 id="status" role="status"></h2>
+        <p id="answer"></p>
+
+        <button id="play" data-t="listen"></button>
+        <button id="again" data-t="again"></button>
+        <button data-t="back" data-back="2"></button>
+    </section>
 </main>
+
 <script>
-const T={
-en:{stop:"⏹ Stop",hint:"Example: How do I prevent it?",listening:"🎤 Listening…",back:"← Back",title:"SUJHAV",tag:"Show your crop. Ask your question.",step:"Your crop and question",name:"What is your name?",next:"Next",hello:"Hello",photo:"📷 Take crop photo",speak:"🎤 Speak your question",ask:"Get solution",wait:"Checking your crop…",result:"Solution",listen:"🔊 Listen",again:"Ask again",need:"Take a photo first",err:"Could not check. Try again.",mic:"Voice is not available. Type your question.",voice:"This phone has no voice for this language.",demo:"DEMO ONLY: this is a random result, not a diagnosis."},
-hi:{stop:"⏹ रोकें",hint:"उदाहरण: इससे बचाव कैसे करें?",listening:"🎤 सुन रहे हैं…",back:"← पीछे",title:"SUJHAV",tag:"फसल दिखाएं। सवाल पूछें।",step:"आपकी फसल और सवाल",name:"आपका नाम क्या है?",next:"आगे",hello:"नमस्ते",photo:"📷 फसल की फोटो लें",speak:"🎤 अपना सवाल बोलें",ask:"समाधान पाएं",wait:"फसल की जांच हो रही है…",result:"समाधान",listen:"🔊 सुनें",again:"फिर पूछें",need:"पहले फोटो लें",err:"जांच नहीं हुई। फिर कोशिश करें।",mic:"आवाज़ उपलब्ध नहीं है। सवाल लिखें।",voice:"इस फोन में इस भाषा की आवाज़ नहीं है।",demo:"केवल डेमो: यह नतीजा अनुमान से है, असली जांच नहीं।"},
-or:{stop:"⏹ ବନ୍ଦ କରନ୍ତୁ",hint:"ଉଦାହରଣ: ଏହାକୁ କିପରି ରୋକିବି?",listening:"🎤 ଶୁଣୁଛି…",back:"← ପଛକୁ",title:"SUJHAV",tag:"ଫସଲ ଦେଖାନ୍ତୁ। ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ।",step:"ଆପଣଙ୍କ ଫସଲ ଓ ପ୍ରଶ୍ନ",name:"ଆପଣଙ୍କ ନାମ କ’ଣ?",next:"ପରବର୍ତ୍ତୀ",hello:"ନମସ୍କାର",photo:"📷 ଫସଲର ଫଟୋ ନିଅନ୍ତୁ",speak:"🎤 ଆପଣଙ୍କ ପ୍ରଶ୍ନ କୁହନ୍ତୁ",ask:"ସମାଧାନ ପାଆନ୍ତୁ",wait:"ଫସଲ ଯାଞ୍ଚ ହେଉଛି…",result:"ସମାଧାନ",listen:"🔊 ଶୁଣନ୍ତୁ",again:"ପୁଣି ପଚାରନ୍ତୁ",need:"ପ୍ରଥମେ ଫଟୋ ନିଅନ୍ତୁ",err:"ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",mic:"ଭଏସ୍ ଉପଲବ୍ଧ ନାହିଁ। ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ।",voice:"ଏହି ଫୋନରେ ଓଡ଼ିଆ ସ୍ୱର ନାହିଁ।",demo:"କେବଳ ଡେମୋ: ଏହା ପ୍ରକୃତ ରୋଗ ନିର୍ଣ୍ଣୟ ନୁହେଁ।"}};
-const $=id=>document.getElementById(id), code={en:"en-IN",hi:"hi-IN",or:"or-IN"};
-let lang="en";const hi=()=>{const n=$("name").value.trim();return n?n+", ":""};
-function setLang(l){lang=l;document.documentElement.lang=l;
-document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
-document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===l));$("q").value="";$("q").placeholder=T[l].hint}
-function show(n){[1,2,3].forEach(i=>$("s"+i).hidden=i!==n)}
-document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-$("next").onclick=()=>{$("greet").textContent=T[lang].hello+($("name").value.trim()?" "+$("name").value.trim():"");show(2)};
-$("photo").onchange=e=>{if(e.target.files[0])$("preview").src=URL.createObjectURL(e.target.files[0])};
-$("mic").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R)return alert(T[lang].mic);const r=new R();r.lang=code[lang];
-r.onresult=e=>$("q").value=e.results[0][0].transcript;r.onerror=()=>alert(T[lang].mic);r.onstart=()=>$("mic").textContent=T[lang].listening;r.onend=()=>$("mic").textContent=T[lang].speak;r.start()};
-function speak(){if(!window.speechSynthesis)return($("status").textContent=T[lang].voice);const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith(lang));
-if(!v&&lang!=="en")return alert(T[lang].voice);
-const u=new SpeechSynthesisUtterance($("answer").textContent);u.lang=code[lang];if(v)u.voice=v;
-window.speechSynthesis?.cancel();speechSynthesis.speak(u)}
-$("send").onclick=async()=>{const f=$("photo").files[0];if(!f)return alert(T[lang].need);
-const d=new FormData();d.append("photo",f);d.append("lang",lang);d.append("question",$("q").value);
-show(3);$("status").textContent=T[lang].wait;$("answer").textContent="";$("play").hidden=true;
-try{const r=await fetch("/api/diagnose",{method:"POST",body:d});if(!r.ok)throw 0;const j=await r.json();
-$("status").textContent=j.demo?T[lang].demo:T[lang].result;$("answer").textContent=hi()+j.answer;$("play").hidden=false}
-catch{$("status").textContent=T[lang].err}};
-$("play").onclick=speak;$("stop").onclick=()=>window.speechSynthesis?.cancel();
-$("again").addEventListener("click",()=>window.speechSynthesis?.cancel());
-$("again").onclick=()=>{$("q").value="";show(2)};
-document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{window.speechSynthesis?.cancel();show(+b.dataset.back)});
-window.speechSynthesis?.getVoices();
-setLang("en");
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+    const T = {
+        en: {
+            hint: "Example: How do I prevent it?",
+            listening: "🎤 Listening…",
+            back: "← Back",
+            title: "SUJHAV",
+            tag: "Show your crop. Ask your question.",
+            step: "Your crop and question",
+            name: "What is your name?",
+            next: "Next",
+            hello: "Hello",
+            photo: "📷 Take crop photo",
+            speak: "🎤 Speak your question",
+            ask: "Get solution",
+            wait: "Checking your crop…",
+            result: "Solution",
+            listen: "🔊 Listen",
+            pause: "⏸ Pause",
+            resume: "▶ Resume",
+            again: "Ask again",
+            need: "Take a photo first",
+            err: "Could not check. Try again.",
+            mic: "Voice is not available. Type your question.",
+            voice: "This phone has no voice for this language.",
+            demo: "DEMO ONLY: this is a random result, not a diagnosis."
+        },
+
+        hi: {
+            hint: "उदाहरण: इससे बचाव कैसे करें?",
+            listening: "🎤 सुन रहे हैं…",
+            back: "← पीछे",
+            title: "SUJHAV",
+            tag: "फसल दिखाएं। सवाल पूछें।",
+            step: "आपकी फसल और सवाल",
+            name: "आपका नाम क्या है?",
+            next: "आगे",
+            hello: "नमस्ते",
+            photo: "📷 फसल की फोटो लें",
+            speak: "🎤 अपना सवाल बोलें",
+            ask: "समाधान पाएं",
+            wait: "फसल की जांच हो रही है…",
+            result: "समाधान",
+            listen: "🔊 सुनें",
+            pause: "⏸ रोकें",
+            resume: "▶ जारी रखें",
+            again: "फिर पूछें",
+            need: "पहले फोटो लें",
+            err: "जांच नहीं हुई। फिर कोशिश करें।",
+            mic: "आवाज़ उपलब्ध नहीं है। सवाल लिखें।",
+            voice: "इस फोन में इस भाषा की आवाज़ नहीं है।",
+            demo: "केवल डेमो: यह नतीजा अनुमान से है, असली जांच नहीं।"
+        },
+
+        or: {
+            hint: "ଉଦାହରଣ: ଏହାକୁ କିପରି ରୋକିବି?",
+            listening: "🎤 ଶୁଣୁଛି…",
+            back: "← ପଛକୁ",
+            title: "SUJHAV",
+            tag: "ଫସଲ ଦେଖାନ୍ତୁ। ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ।",
+            step: "ଆପଣଙ୍କ ଫସଲ ଓ ପ୍ରଶ୍ନ",
+            name: "ଆପଣଙ୍କ ନାମ କ’ଣ?",
+            next: "ପରବର୍ତ୍ତୀ",
+            hello: "ନମସ୍କାର",
+            photo: "📷 ଫସଲର ଫଟୋ ନିଅନ୍ତୁ",
+            speak: "🎤 ଆପଣଙ୍କ ପ୍ରଶ୍ନ କୁହନ୍ତୁ",
+            ask: "ସମାଧାନ ପାଆନ୍ତୁ",
+            wait: "ଫସଲ ଯାଞ୍ଚ ହେଉଛି…",
+            result: "ସମାଧାନ",
+            listen: "🔊 ଶୁଣନ୍ତୁ",
+            pause: "⏸ ବିରତି",
+            resume: "▶ ପୁଣି ଚଲାନ୍ତୁ",
+            again: "ପୁଣି ପଚାରନ୍ତୁ",
+            need: "ପ୍ରଥମେ ଫଟୋ ନିଅନ୍ତୁ",
+            err: "ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+            mic: "ଭଏସ୍ ଉପଲବ୍ଧ ନାହିଁ। ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ।",
+            voice: "ଏହି ଫୋନରେ ଓଡ଼ିଆ ସ୍ୱର ନାହିଁ।",
+            demo: "କେବଳ ଡେମୋ: ଏହା ପ୍ରକୃତ ରୋଗ ନିର୍ଣ୍ଣୟ ନୁହେଁ।"
+        }
+    };
+
+    const $ = id => document.getElementById(id);
+    const code = {
+        en: "en-IN",
+        hi: "hi-IN",
+        or: "or-IN"
+    };
+
+    let lang = "en";
+
+    const hi = () => {
+        const n = $("name").value.trim();
+        return n ? n + ", " : "";
+    };
+
+    function setLang(l) {
+        lang = l;
+        document.documentElement.lang = l;
+
+        document.querySelectorAll("[data-t]").forEach(e => {
+            e.textContent = T[l][e.dataset.t];
+        });
+
+        document.querySelectorAll("[data-l]").forEach(b => {
+            b.classList.toggle("on", b.dataset.l === l);
+        });
+
+        $("q").value = "";
+        $("q").placeholder = T[l].hint;
+    }
+
+    function show(n) {
+        [1, 2, 3].forEach(i => {
+            $("s" + i).hidden = i !== n;
+        });
+    }
+
+    function cancelSpeech() {
+        window.speechSynthesis?.cancel();
+        $("play").textContent = T[lang].listen;
+    }
+
+    document.querySelectorAll("[data-l]").forEach(b => {
+        b.onclick = () => setLang(b.dataset.l);
+    });
+
+    $("next").onclick = () => {
+        $("greet").textContent = T[lang].hello +
+            ($("name").value.trim() ? " " + $("name").value.trim() : "");
+
+        show(2);
+    };
+
+    $("photo").onchange = e => {
+        if (e.target.files[0]) {
+            $("preview").src = URL.createObjectURL(e.target.files[0]);
+        }
+    };
+
+    $("mic").onclick = () => {
+        const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!R) return alert(T[lang].mic);
+
+        const r = new R();
+        r.lang = code[lang];
+
+        r.onresult = e => $("q").value = e.results[0][0].transcript;
+        r.onerror = () => alert(T[lang].mic);
+        r.onstart = () => $("mic").textContent = T[lang].listening;
+        r.onend = () => $("mic").textContent = T[lang].speak;
+
+        r.start();
+    };
+
+    function speak() {
+        const synth = window.speechSynthesis;
+
+        if (!synth) {
+            $("status").textContent = T[lang].voice;
+            return;
+        }
+
+        if (synth.speaking) {
+            if (synth.paused) {
+                synth.resume();
+            } else {
+                synth.pause();
+            }
+            return;
+        }
+
+        const v = synth.getVoices().find(v =>
+            v.lang.replace("_", "-").startsWith(lang)
+        );
+
+        if (!v && lang !== "en") {
+            return alert(T[lang].voice);
+        }
+
+        const u = new SpeechSynthesisUtterance($("answer").textContent);
+        u.lang = code[lang];
+
+        if (v) u.voice = v;
+
+        u.onstart = () => {
+            $("play").textContent = T[lang].pause;
+        };
+
+        u.onpause = () => {
+            $("play").textContent = T[lang].resume;
+        };
+
+        u.onresume = () => {
+            $("play").textContent = T[lang].pause;
+        };
+
+        u.onend = () => {
+            $("play").textContent = T[lang].listen;
+        };
+
+        u.onerror = () => {
+            $("play").textContent = T[lang].listen;
+        };
+
+        synth.speak(u);
+    }
+
+    $("send").onclick = async () => {
+        const f = $("photo").files[0];
+
+        if (!f) return alert(T[lang].need);
+
+        cancelSpeech();
+
+        const d = new FormData();
+        d.append("photo", f);
+        d.append("lang", lang);
+        d.append("question", $("q").value);
+
+        show(3);
+
+        $("status").textContent = T[lang].wait;
+        $("answer").textContent = "";
+        $("play").hidden = true;
+
+        try {
+            const r = await fetch("/api/diagnose", {
+                method: "POST",
+                body: d
+            });
+
+            if (!r.ok) throw 0;
+
+            const j = await r.json();
+
+            $("status").textContent = j.demo ? T[lang].demo : T[lang].result;
+            $("answer").textContent = hi() + j.answer;
+            $("play").hidden = false;
+
+        } catch {
+            $("status").textContent = T[lang].err;
+        }
+    };
+
+    $("play").onclick = speak;
+
+    $("again").onclick = () => {
+        cancelSpeech();
+        $("q").value = "";
+        show(2);
+    };
+
+    document.querySelectorAll("[data-back]").forEach(b => {
+        b.onclick = () => {
+            cancelSpeech();
+            show(+b.dataset.back);
+        };
+    });
+
+    window.speechSynthesis?.getVoices();
+
+    setLang("en");
+
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js");
+    }
 </script>
