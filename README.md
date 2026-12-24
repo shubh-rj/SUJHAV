@@ -1,35 +1,43 @@
 # 🌱 SUJHAV
-### AI-Powered Crop Disease Detection & Smart Farming Assistant
+### AI-Powered Crop Disease Detection & Farmer Assistance System
 
-SUJHAV is an AI-powered agricultural assistance platform designed to help farmers identify crop diseases, understand their causes, and receive actionable treatment recommendations.
+SUJHAV is an AI-powered agricultural assistance platform designed to help farmers identify crop diseases and access understandable agricultural guidance.
 
-By combining Machine Learning and Generative AI, SUJHAV aims to make agricultural knowledge more accessible, understandable, and useful for farmers.
+The platform combines Machine Learning and Generative AI to make crop disease identification and farming assistance more accessible, helping farmers make better-informed decisions and reduce potential crop losses.
 
 **Live Application:** https://sujhav-y152.onrender.com
 
 ---
 
-## 🚜 The Problem
+## 🎯 Problem Statement
 
-Farmers often struggle to identify crop diseases at an early stage and access reliable treatment recommendations.
+Farmers often face difficulties identifying crop diseases at an early stage. Limited access to agricultural knowledge and expert guidance can result in crop damage, reduced productivity and financial losses.
 
-- Limited access to agricultural experts.
-- Difficulty identifying crop diseases.
-- Lack of accessible and understandable treatment guidance.
-- Language barriers when accessing agricultural information.
+There is a need for an accessible and affordable solution that helps farmers identify potential crop diseases and receive practical guidance.
 
 ## 💡 Our Solution
 
-SUJHAV provides an accessible platform where farmers can upload crop images, identify potential diseases, and receive AI-generated agricultural guidance.
+SUJHAV provides a web-based platform where farmers can upload crop images to identify potential diseases and receive AI-generated explanations and treatment suggestions.
+
+By combining an image-based disease detection model with Gemini AI, the platform aims to make agricultural information easier to understand and access.
 
 ## ✨ Key Features
 
-- **Crop Disease Detection:** Identify crop diseases using an image-based machine learning model.
-- **AI-Powered Recommendations:** Get treatment suggestions and practical agricultural guidance using Gemini AI.
-- **Multilingual Assistance:** Designed to make agricultural information more accessible to farmers.
-- **Voice Interaction:** Supports voice-based interaction for easier accessibility.
-- **Farmer-Friendly Interface:** Simple interface designed with usability in mind.
-- **Real-Time Assistance:** Ask agricultural questions and receive AI-generated responses.
+- **Crop Disease Detection:** Identify potential crop diseases through uploaded leaf images using a trained machine learning model.
+- **AI-Powered Farming Assistance:** Receive explanations, precautions and treatment recommendations through Gemini AI.
+- **Multilingual Support:** Agricultural assistance designed for English, Hindi and Odia-speaking farmers.
+- **Voice Assistance:** Audio-based interaction to make information more accessible.
+- **Farmer-Friendly Interface:** Simple and accessible interface designed with farmers in mind.
+- **Interactive Assistance:** Farmers can ask questions and receive AI-generated responses about crop health.
+
+## 🌾 Supported Crops
+
+The current disease detection model focuses on selected disease classes from:
+
+- Potato
+- Tomato
+
+The project vision includes expanding disease detection to additional crops, including rice.
 
 ## 🧠 Technology Stack
 
@@ -37,29 +45,34 @@ SUJHAV provides an accessible platform where farmers can upload crop images, ide
 |---|---|
 | Backend | Python, FastAPI |
 | Frontend | HTML, CSS, JavaScript |
-| Machine Learning | PyTorch, ONNX |
+| Machine Learning | PyTorch |
+| Model Inference | ONNX Runtime |
 | AI Integration | Google Gemini API |
-| Model Deployment | ONNX Runtime |
-| Hosting | Render |
-| Version Control | Git & GitHub |
+| Model Architecture | MobileNet-based CNN |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-## ⚙️ How It Works
+## ⚙️ How SUJHAV Works
 
-1. The farmer uploads an image of an affected crop leaf.
-2. The trained machine learning model analyzes the image.
-3. The system predicts the possible crop disease.
-4. Gemini AI generates understandable agricultural guidance and treatment recommendations.
-5. The farmer receives the results through the application.
+1. The farmer opens the web application.
+2. The farmer selects a crop and uploads an image of an affected leaf.
+3. The trained machine learning model analyzes the image and predicts the possible disease.
+4. Gemini AI processes the available information and generates an understandable explanation.
+5. The farmer receives disease-related guidance, precautions and treatment suggestions.
+6. The farmer can interact with the AI assistant for additional farming-related questions.
 
-## 🏗️ Project Architecture
+## 🏗️ Project Structure
 
-- `main.py` – FastAPI backend and application logic.
-- `model.onnx` – Exported crop disease detection model.
-- `export_model.py` – Model export functionality.
-- `train.py` – Model training script.
-- `prepare_dataset.py` – Dataset preparation.
-- `advice.json` – Agricultural advice data.
-- `static/` – Frontend files and assets.
+| File / Folder | Description |
+|---|---|
+| `main.py` | FastAPI backend and application logic |
+| `model.onnx` | Trained crop disease detection model |
+| `train.py` | Model training script |
+| `prepare_dataset.py` | Dataset preparation |
+| `export_model.py` | Model export functionality |
+| `advice.json` | Agricultural advice data |
+| `static/` | Frontend files and assets |
+| `requirements.txt` | Application dependencies |
 
 ## 🚀 Run Locally
 
@@ -78,12 +91,12 @@ python -m venv .venv
 
 Activate it:
 
-Windows:
+**Windows**
 ```bash
 .venv\Scripts\activate
 ```
 
-Linux/macOS:
+**Linux/macOS**
 ```bash
 source .venv/bin/activate
 ```
@@ -94,7 +107,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure API credentials
 
 Create a `.env` file in the project directory:
 
@@ -108,23 +121,22 @@ GEMINI_API_KEY=your_gemini_api_key
 uvicorn main:app --reload
 ```
 
-Open:
+Open the application at:
 
-```text
-http://localhost:8000
-```
+`http://localhost:8000`
 
-## 🔮 Future Improvements
+## 🔮 Future Scope
 
-- Expand the disease detection dataset to support more crops.
-- Improve prediction accuracy with larger and more diverse datasets.
-- Add regional agricultural recommendations.
-- Integrate weather-based farming insights.
-- Improve offline accessibility for rural areas.
+- Expand disease detection to support more crops, including rice.
+- Improve prediction accuracy using larger and more diverse datasets.
+- Provide more region-specific treatment recommendations.
+- Improve multilingual and voice-based accessibility.
+- Explore offline disease detection capabilities for areas with limited internet connectivity.
+- Integrate additional agricultural information to provide more comprehensive farming assistance.
 
 ## 🎯 Our Vision
 
-To make AI-powered agricultural assistance accessible to every farmer and help build a smarter, more informed, and climate-resilient agricultural ecosystem.
+Our vision is to make AI-powered agricultural assistance accessible to farmers, helping them identify crop diseases earlier, understand potential solutions and make better-informed farming decisions.
 
 ---
 
